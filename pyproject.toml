@@ -1,0 +1,98 @@
+[project]
+name = "python-perl-tiny-vm"
+version = "0.2.0"
+description = "A small, sandboxed VM for evaluating Perl-style expressions in pure Python, verified against real Perl."
+readme = "README.md"
+authors = [{ name = "Matt Stancliff", email = "matt@genges.com" }]
+requires-python = ">=3.14"
+license = "LicenseRef-Sovereign-Individuals-Covenant-1.0"
+license-files = ["LICENSE"]
+keywords = ["perl", "vm", "expression", "interpreter", "sandbox", "bytecode"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Perl",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Compilers",
+    "Topic :: Software Development :: Interpreters",
+    "Typing :: Typed",
+]
+dependencies = ["lark>=1.2.2,<2"]
+
+[project.scripts]
+perl-tiny-vm = "python_perl_tiny_vm.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/mattsta/python-perl-tiny-vm"
+Source = "https://github.com/mattsta/python-perl-tiny-vm"
+Issues = "https://github.com/mattsta/python-perl-tiny-vm/issues"
+Changelog = "https://github.com/mattsta/python-perl-tiny-vm/blob/main/CHANGELOG.md"
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.100",
+    "mypy>=1.20.2",
+    "pytest>=9.0",
+    "pytest-cov>=7.0",
+    "pytest-xdist>=3.8",
+    "ruff>=0.15.12",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.7,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.pytest]
+minversion = "9.0"
+testpaths = ["tests"]
+addopts = ["-ra", "--strict-markers", "--strict-config"]
+filterwarnings = ["error"]
+
+[tool.coverage.run]
+branch = true
+source = ["python_perl_tiny_vm"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+exclude_also = ["if TYPE_CHECKING:", "raise AssertionError"]
+
+[tool.mypy]
+python_version = "3.14"
+files = ["src", "tests", "examples", "scripts"]
+strict = true
+pretty = true
+warn_unreachable = true
+disallow_any_explicit = true
+enable_error_code = ["redundant-expr", "truthy-bool", "ignore-without-code"]
+
+[tool.ruff]
+target-version = "py314"
+
+[tool.ruff.lint]
+select = [
+    "E", "W",   # pycodestyle
+    "F",        # pyflakes
+    "I",        # isort
+    "B",        # flake8-bugbear
+    "C4",       # comprehensions
+    "UP",       # pyupgrade
+    "SIM",      # flake8-simplify
+    "TID251",   # banned imports, below
+    "PT",       # pytest style
+    "RUF",      # ruff-specific
+]
+ignore = [
+    "E501",  # line length is enforced by `ruff format`, not by lint.
+]
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"typing.Any".msg = "Use a precise type."
+"typing.cast".msg = "Narrow with isinstance, or ignore a specific error at the boundary."
+
+[tool.ruff.format]
+docstring-code-format = true

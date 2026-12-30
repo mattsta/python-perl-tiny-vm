@@ -1,0 +1,1111 @@
+# Expressions checked against a real Perl by tests/test_perl_conformance.py.
+#
+# Each line runs once per value in verification.DEFAULT_PROBE_VALUES ($val). JSON lines
+# supply their own inputs. Add a line here whenever you fix a difference from Perl.
+
+# --- numbers and arithmetic
+$val + 1
+$val - 1
+$val-1
+$val * 3
+$val * 0.1
+$val / 4
+$val / 0.3
+$val ? 1000 / $val : 'none'
+1 / $val
+$val % 3
+$val % -3
+-$val % 7
+$val % 2.9
+$val ** 2
+$val ** 0.5
+$val ** -1
+2 ** $val
+(-2) ** $val
+-2 ** 2
+-$val
++$val
+- -$val
+-$val . ""
+$val + 0
+$val * 1 . ""
+0.1 + 0.2
+1e15 + 1
+1e15 * 10
+1e15 . ""
+999999999999999 + 1
+9007199254740993 * 1
+9223372036854775807 + 1
+18446744073709551615 + 0
+18446744073709551615 + 1
+-9223372036854775808 - 1
+4000000000 * 4000000000
+40000000000 * 4000000000000
+9007199254740994 / 2
+4000000000000000 / 2
+1 / 7
+1e100
+1.0
+1.50
+1_000 + 0x1F + 0b101 + 017
+.5 + 1.
+1e3 + 1E-3
+3 ** 33
+3 ** 40
+7 ** 3 ** 1
+2 ** 64
+2 ** 63
+2 ** 0.5 ** 2
+1.5e9 % 7
+int($val)
+int(-3.7)
+int($val * 100 + 0.5) / 100
+int(1e20)
+int -7 / 2
+abs($val)
+abs $val
+sqrt(abs $val)
+log(abs($val) + 1)
+exp($val / 100)
+sin($val)
+cos($val)
+atan2($val, 2)
+atan2(1, 1) * 4
+"3 apples" * 2
+"0x10" + 0
+".5." + 0
+"1e3abc" + 0
+"1e" + 1
+"+7" + 0
+" -7" + 0
+"inf" + 0
+"-infinity" + 0
+"nan" . ""
+"nan" + 0
+9**9**9
+-9**9**9
+9**9**9 - 9**9**9
+
+# --- comparison and logic
+$val == 1
+$val != 1
+$val < 2
+$val <= 1
+$val > 1
+$val >= 255
+$val <=> 1
+$val eq "abc"
+$val ne "1"
+$val lt "b"
+$val le "abc"
+$val gt "1"
+$val ge "abc"
+$val cmp "abc"
+$val == 1 || $val == 7
+($val == 1) . "x"
+($val == 1) + 1
+!$val
+!!$val
+!$val . "x"
+!$val + 1
+not $val
+not $val == 1
+not($val) || 5
+$val && "yes"
+$val || "no"
+$val // "undefined"
+$val and 5
+$val or 5
+$val xor 1
+$val ? "true" : "false"
+$val ? $val > 1 ? "big" : "one" : "zero"
+$val == 1 ? "a" : $val == 7 ? "b" : "c"
+$val or 0 ? 7 : 8
+1 < 2 == 1
+$val < 3 == 1
+defined $val
+defined $val ? "d" : "u"
+defined $val && $val eq "abc"
+!defined $val || $val
+defined($val) ? length($val) : -1
+
+# --- bitwise
+$val & 0xff
+$val | 1
+$val ^ 5
+~$val & 0xff
+~0
+$val << 2
+$val >> 1
+$val & 1 == 1
+$val & 1 | 6 ^ 2
+1 | 2 ^ 3
+-1 >> 60
+-1 & 0xffff
+1 << 63
+1 << 64
+1 >> 64
+8 >> -1
+"ab" & "a"
+"ab" | "  "
+"12" ^ "3"
+"12" ^ 3
+2.9 & 7
+($val >> 4 & 0xf) . ":" . ($val & 0xf)
+
+# --- strings
+"$val"
+"[$val]"
+$val . "x"
+"x" . $val . "y"
+$val + 1 . "x"
+"a" . $val + 2
+"a" . 1 + 2
+"ab" x 2 . "c"
+"-" x 3 . ">"
+$val x 2
+$val x 0
+$val x -1
+"ab" x 2.7
+1 + 2 x 3
+"=" x length $val
+length $val
+length($val) > 3
+length $val . "abc"
+length "héllo"
+uc $val
+lc uc $val
+uc $val . "x"
+ucfirst $val
+ucfirst lc "HELLO wORLD"
+lcfirst "ABC"
+ord $val
+chr 65
+chr(9731)
+chr(65) . chr(66.9)
+hex $val
+hex("0xFF") + hex("ff") + hex("xAb")
+hex "f_f"
+hex "fg"
+oct $val
+oct("755") . oct("0x1f") . oct("0b11") . oct("0o17") . oct("b11")
+oct "789"
+substr($val, 1)
+substr($val, 0, 2)
+substr($val, -2)
+substr($val, -3, 2)
+substr($val, 1, -1)
+substr($val, 1, -5)
+substr($val, 2, 100)
+substr($val, 100)
+substr($val, -100, 2)
+substr("abcdef", -4, -2)
+substr("abc", 3) . "|"
+index($val, "b")
+index($val, "")
+index("hello world", "o", 5)
+index("hello", "l", -3)
+index("hello", "", 99)
+rindex("hello world", "o")
+rindex("hello world", "o", 5)
+rindex("hello", "h", -1)
+rindex("hello", "", 99)
+reverse $val
+scalar reverse("ab", "cd")
+join("|", 1, 2.50, "three", undef)
+join($val, "a", "b", "c")
+join "-", "a"
+"a\tb\n\x41\x{263a}\101\0\e[0m\\ \" \$x \@y"
+'it\'s a \\ b \n'
+"\c[\cA"
+"user\@example.com costs \$5"
+"50% @ 3"
+"${val}px"
+qq{a {nested} $val}
+q(it's (nested) here)
+"a.b" . 1.0
+"1.0" . 1.10
+
+# --- sprintf
+sprintf("%s", $val)
+sprintf("%d", $val)
+sprintf("%i|%5d|%-5d|%05d", $val, $val, $val, $val)
+sprintf("%+d|% d", $val, $val)
+sprintf("%.2f", $val)
+sprintf("%f", $val)
+sprintf("%8.3f|%-8.3f|%08.3f", $val, $val, $val)
+sprintf("%.0f", $val)
+sprintf("%.0f", 2.5)
+sprintf("%e", $val)
+sprintf("%.3E", $val)
+sprintf("%g", $val)
+sprintf("%.3g", $val)
+sprintf("%G", 1e-10)
+sprintf("%#g", 2)
+sprintf("%x", $val)
+sprintf("%X|%#x|%#X", $val, $val, $val)
+sprintf("%o|%#o", $val, $val)
+sprintf("%b|%#b|%08b", $val, $val, $val)
+sprintf("%u", $val)
+sprintf("%c%c", 72, 105)
+sprintf("%5s|%-5s|%.2s|%05s", $val, $val, $val, $val)
+sprintf("%%")
+sprintf("%5%|")
+sprintf("100%% of %s", $val)
+sprintf("%s %s", $val)
+sprintf("%s", $val, "extra")
+sprintf("%*d|%-*d", 6, 42, 6, 42)
+sprintf("%*d", -6, 42)
+sprintf("%.*f", 2, 3.14159)
+sprintf("%.*f", -1, 3.14159)
+sprintf("%2\$s %1\$s", "a", "b")
+sprintf("%.3d|%.0d|%+.3d", 5, 0, 5)
+sprintf("%#.3x|%#8x|%-#8x|%#08x", 10, 10, 10, 10)
+sprintf("%ld %lu %hd %lld", 1, 2, 3, 4)
+sprintf("%z", $val)
+sprintf("%y %d", 3)
+sprintf("%")
+sprintf("%s-%s-%s", split(/ /, "a b c"))
+sprintf("%s", 1e15) . sprintf("%s", 1e14)
+sprintf("%s", 0.1 + 0.2)
+sprintf("%d", 9**9**9)
+sprintf("%s|%5s", 9**9**9, -9**9**9)
+sprintf("%.15g", 0.1)
+sprintf("%.17g", 0.1)
+sprintf("%03d:%02d", $val / 60, $val % 60)
+sprintf('%.' . 2 . 'f', $val)
+sprintf("%d%%", $val * 100)
+sprintf("%v d", "1.2")
+sprintf("%s", $val == 1)
+sprintf("%-010d|", 42)
+sprintf("%+s|% s", 1, 2)
+sprintf "%d/%d", 3, 4
+
+# --- split, join, lists
+split(/,/, $val)
+split(",", $val)
+split(/ /, $val)
+split(" ", $val)
+split(' ', $val)
+split(//, $val)
+split(/(,)/, $val)
+split(/,/, $val, -1)
+split(/,/, $val, 2)
+split(/,/, $val, 1)
+split(/(-)|,/, "a-b,c")
+split(/b/, "abc")
+split(/^/, "a\nb\nc\n")
+split(/^b/, "a\nb\n")
+split(".", $val)
+split("|", "a|b")
+split(/\|/, "a|b")
+split(/,*/, "a,,bc")
+split(/,*/, "ab", -1)
+split(//, "abc", 2)
+split(//, "abc", -1)
+split(/x*/, "axxb")
+split(/(?=b)/, "abab")
+split(/,/, ",a,b")
+split(/,/, "")
+split(" ", "  a  b  ")
+split(" ", "  a  b  ", -1)
+split(" ", "  a  b  c", 2)
+split(/ /, "  a  b")
+split(/\s+/, " a b ")
+split(/(a)|b/, "xay")
+scalar(split(/,/, "a,b,c"))
+(split(/:/, "10:20:30"))[1]
+(split ' ', "a b c")[-1]
+(split ' ', "a b c")[0, 2]
+join("|", split(/,/, $val))
+join ",", reverse split(/,/, "a,b,c")
+join(",", reverse(split(",", "a,b,c")))
+join ",", map { $_ * 2 } split(/,/, "1,2,3")
+join ",", map { ($_, $_ + 1) } 1, 5
+join ",", map { sprintf "%02x", $_ } 10, 200
+join ",", map sprintf("%.1f", $_), 1, 2
+join(",", map(uc, "a", "b"))
+join ",", map hex, "a", "ff"
+join ",", map { my $x = $_ + 1; $x * 2 } 1, 2
+join ",", grep { $_ > 1 } 1, 2, 3
+join ",", grep { !/b/ } qw(abc def)
+join ",", grep /b/, qw(abc def)
+join ",", grep($_ % 2, 1..5)
+scalar(grep { $_ } 0, 1, 2)
+join ",", 1..5
+join ",", 5..1
+join ",", 2.7..5.2
+join ",", (1, 2, 3)[1, 2]
+join ",", (1, 2), (3, 4)
+(4, 5, 6)
+scalar(my @x = (4, 5, 6))
+qw(a b c)
+1, 2
+
+# --- variables and statements
+my $x = $val; $x . "!"
+my $x; defined $x ? 1 : 0
+my @a = split ' ', $val; "@a"
+my @a = split ' ', $val; scalar(@a)
+my @a = split ' ', $val; @a . ""
+my @a = split ' ', $val; @a == 3 ? "three" : "other"
+my @a = split ' ', $val; $#a
+my @a = split ' ', $val; $a[0]
+my @a = split ' ', $val; $a[-1]
+my @a = split ' ', $val; $a[$#a]
+my @a = split ' ', $val; "$a[0]-$a[1]"
+my @a = (1, 2, 3, 4); "@a[1,2] $a[-1] $a[$#a - 1]"
+my @a = (1, 2, 3); $a[5] = 9; join(",", map { defined $_ ? $_ : "u" } @a)
+my @a = (1, 2, 3); $a[-1] = 9; "@a"
+my @a = (1, 2, 3); $a[0] += 10; $a[1] .= "x"; "@a"
+my @a; push @a, 1, 2; push @a, 3; "@a"
+my @a = (1, 2, 3); push(@a, 4)
+my @a = (3); unshift @a, 1, 2; "@a"
+my @a = (3, 4); unshift(@a, 1, 2)
+my @a; unshift @a, 0 while @a < 4; "@a"
+my @a = (1, 2, 3); my $p = pop @a; my $s = shift @a; "$p$s@a"
+my @a = (1..6); my @b = splice(@a, 1, 2); "@a|@b"
+my @a = (1..6); my @b = splice(@a, -2); "@a|@b"
+my @a = (1..6); splice(@a, 1, -1); "@a"
+my ($a, $b) = split /:/, "x:y:z"; "$b$a"
+my ($a, @r) = (1, 2, 3); "$a|@r"
+my (undef, $b) = (1, 2); $b
+my ($a, $b) = (1, 2); ($a, $b) = ($b, $a); "$a$b"
+my $n = () = (1, 2, 3); $n
+my $n = my ($a, $b) = (5, 6, 7); $n
+my $x = 5; $x += 2; $x *= 3; $x -= 1; $x /= 4; $x
+my $x = 7; $x %= 4; $x **= 3; $x <<= 1; $x |= 1; $x &= 0xf; $x ^= 2; $x >>= 1; $x
+my $x = "a"; $x .= "b"; $x x= 3; $x
+my $x; $x ||= 5; $x &&= 6; $x //= 7; $x
+my $x = my $y = 3; $x + $y
+my $x = 1; { my $x = 2; } $x
+$val += 1; $val
+$val .= "s"; "$val$val"
+$val = 5 if $val; $val
+$val = $val ? "t" : "f"; $val
+$val = 5
+$val = 5 if $val
+$_ = $val; $_ . "x"
+return $val
+return $val + 1;
+return "early" if $val; "late"
+return "early" unless $val; "late"
+$val or return "falsy"; "truthy"
+$val and return "truthy"; return "falsy"
+if ($val) { "yes" } else { "no" }
+if ($val == 1) { "one" } elsif ($val == 7) { return "seven" } else { "other" }
+unless ($val) { "no" } else { "yes" }
+if ($val) { "yes" }
+my $r = "none"; if ($val) { $r = "some"; } $r
+my $s = 0; foreach (1..4) { $s += $_ } $s
+my $s = 0; for my $i (1..4) { next if $i == 2; last if $i == 4; $s += $i; } $s
+my $s = 0; $s += $_ foreach 1, 2, 3; $s
+my $n = 0; while ($n < 5) { $n++ if 0; $n += 2; } $n
+my $n = 0; $n += 3 while $n < 10; $n
+my $n = 20; $n -= 3 until $n < 10; $n
+my @a = (1, 2, 3); $_ *= 2 foreach @a; "@a"
+my @a = (1, 2, 3); foreach my $x (@a) { $x = "<$x>" } "@a"
+my @a = (1..5); $_ = 0 foreach @a[1,3]; "@a"
+my @a = (1, 2, 3); foreach (@a) { next if $_ == 2; $_ = 0; } "@a"
+foreach (1..5) { return $_ * 10 if $_ > 2; } "never"
+my @a = (10, 20); my @b = (1, 2); $a[$_] -= $b[$_] foreach 0..$#a; "@a"
+my @out; foreach my $i (0..2) { foreach my $j (0..1) { push @out, "$i$j" } } "@out"
+do { 1; 2 } + 3
+my $x = do { my $y = 4; $y * 2 }; $x
+eval { 1 / $val } // "failed"
+eval { die "x"; 1 } || "caught"
+eval { return 5; 6 } + 1
+eval { 10 / 2 }
+die "boom"
+
+# --- references
+my $r = \$val; $$r
+my $r = \$val; ref $r
+\"text"
+my @a = (1, 2); \@a
+my @a = (1, 2); my $r = \@a; "@$r|@{$r}|$$r[1]|$r->[0]|${$r}[1]" || 1
+my @a = (1, 2); my $r = \@a; $r->[1]
+ref $val
+ref(\$val) . ref(\"x")
+
+# --- regular expressions
+$val =~ /^\d+$/
+$val !~ /^\d+$/
+$val =~ /^\d+$/ ? $val + 0 : undef
+$val =~ /B/i
+$val =~ /[[:alpha:]]/
+$val =~ /[[:digit:][:space:]]/
+$val =~ /\S\s\S/
+$val =~ /\A\w+\z/
+$val =~ /\w\Z/
+$val =~ /Line$/
+$val =~ /^(\d+):(\d+)/ ? "$2-$1" : "no"
+$val =~ /(\d+)/ ? $1 : "none"
+$val =~ /(\d+)/ ? $& : "none"
+my ($a, $b) = $val =~ /(\d+)\D+(\d+)/; "$a|$b"
+my ($x) = $val =~ /(\w)/; $x
+my @n = $val =~ /\d+/g; "@n"
+my @n = $val =~ /(\w)(\W)/g; scalar(@n)
+my $c = () = $val =~ /\d/g; $c
+if ($val =~ /(.)(.)/) { $2 . $1 } else { "short" }
+$val =~ m{(\d+):(\d+)} && $2
+$val =~ m/a.c/s
+"a\nb" =~ /a.b/
+"a\nb" =~ /a.b/s
+"a\nb" =~ /^b/
+"a\nb" =~ /^b/m
+"a\nb\n" =~ /a$/m
+"foo bar" =~ / foo \s bar /x
+"foobar" =~ /(?<first>foo)(?=bar)/ && $1
+"aa" =~ /(a)\1/
+"aa" =~ /(a)\g1/ && "aa" =~ /(a)\g{1}/
+"a-b" =~ /[a\-z]-[b]/
+"]" =~ /[]]/
+"a[b" =~ /[[]/
+"\t" =~ /\h/ && "\n" =~ /\v/ && "\r\n" =~ /^\R$/
+"\x{263a}" =~ /\x{263a}/
+"caf\xe9" =~ /\xe9/
+"price: $5" || 1
+$val =~ s/a/b/; $val
+$val =~ s/[a-z]/*/g; $val
+$val =~ s/(\w)/<$1>/g; $val
+$val =~ s/(\w)(\w)/$2$1/; $val
+$val =~ s/^\s+|\s+$//g; $val
+$val =~ s/(\w)/${1}mm/; $val
+$val =~ s/(\w)(\w)/${2}x$1/; $val
+$val =~ s/(\w)/<${ 1 }>${&}/; $val
+"ab cd" =~ /(\w+) (\w+)/; "${2}_${1}-"
+"ab cd" =~ /(\w+) (\w+)/; ${2} . ${ 1 }
+$val =~ s/\d/x/g
+$val =~ s/zzz/x/
+$val =~ s/(\d)/$1 + 1/ge; $val
+$val =~ s/(\d+)/sprintf("%03d", $1)/e; $val
+$val =~ s/,/, /gr
+$val =~ s{,}{/}g; $val
+$val =~ s/\//\\/g; $val
+$val =~ s/$/!/; $val
+"aaa" =~ s/a*/x/gr
+"abc" =~ s/x*/-/gr
+$_ = $val; s/a/A/; $_
+$_ = $val; s/a/A/, $_
+$_ = $val; /b/ ? "has b" : "no b"
+my $x = "a.b.c"; $x =~ s/\./-/g; $x
+my @a = ("a1", "b2"); s/\d// foreach @a; "@a"
+$val =~ tr/a-z/A-Z/; $val
+$val =~ tr/a-zA-Z//
+$val =~ tr/a-c//d; $val
+$val =~ tr/a-zA-Z0-9//cd; $val
+$val =~ tr/0-9/#/; $val
+$val =~ tr/,//s; $val
+$val =~ tr/a-z/A-C/; $val
+$val =~ tr/a-z/A-Z/r
+$val =~ y/1/2/; $val
+"hello" =~ tr/a-y/b-z/r
+"aabbcc" =~ tr/a-c/xy/sr
+"aabbcc" =~ tr/a-b/x/dr
+"a-b" =~ tr/a\-b/123/r
+"hello world" =~ tr/a-z/_/cr
+
+# --- pack and unpack
+unpack("H*", $val)
+unpack("H4", "\x12\x34\x56")
+unpack("H2H2", "\x12\x34")
+unpack("C*", "AB\xff")
+unpack("c*", "A\xff")
+unpack("n*", "\x01\x02\x03\x04")
+unpack("N", "\x01\x02\x03\x04")
+unpack("V", "\x01\x02\x03\x04")
+unpack("v", "\x01")
+unpack("x2nn", "\0\0\x01\x02\x03\x04")
+unpack("x4N", "\0\0\0\0\x01\x02\x03\x04")
+unpack("nx2C", "\x01\x02\0\0\x05")
+unpack("a3", "ab\0cd") . "|"
+unpack("A5", "ab  \0cd") . "|"
+unpack("Z*", "ab\0cd") . "|"
+unpack("Z*C", "ab\0A")
+unpack("Z5C", "ab\0cdA")
+unpack("a*", "ab\0")
+unpack("s>l<q>", "\xff\xfe" . "\x01\0\0\0" . "\0\0\0\0\0\0\0\x05")
+unpack("f<d>", "\0\0\x80\x3f" . "\x40\0\0\0\0\0\0\0")
+unpack("B8b8", "\x81\x81")
+unpack("h*", "\x12")
+unpack("N2", "\0\0\0\1\0\0\0\2")
+unpack("NC X C", "\0\0\0\1\7") || 1
+unpack("H*", pack("N", $val))
+unpack("H*", pack("n v C c", 258, 258, 65, -1))
+unpack("H*", pack("C*", 1, 2, 255, 256))
+unpack("H*", pack("H*", "1aF"))
+unpack("H*", pack("H*", "4\xff\xe1\xaaG."))
+-"\xe9a"
+-"\xe9" . "x"
+unpack("H*", pack("A5 a5 Z5 Z*", "ab", "ab", "abcdef", "xy"))
+unpack("H*", pack("x2 C x", 7))
+unpack("H*", pack("f< d>", 1.5, -2))
+unpack("H*", pack("B8 b8 B3", "10101010", "10101010", "111"))
+unpack("H*", pack("n3", 1, 2))
+join ".", unpack("C4", pack("N", 3232235777))
+pack("U", 9731)
+pack("A3", "abcdef")
+
+# --- inputs of other shapes
+{"expression": "$val[0] / $val[1]", "inputs": {"$val": [9, 4]}}
+{"expression": "$val[1] ? $val[0] / $val[1] : undef", "inputs": {"$val": [9, 0]}}
+{"expression": "\"$val[0]x$val[1]\"", "inputs": {"$val": [640, 480]}}
+{"expression": "join('/', @val)", "inputs": {"$val": [1, "b", 2.5]}}
+{"expression": "$val[-1] . $#val . scalar(@val)", "inputs": {"$val": [1, 2, 3]}}
+{"expression": "$val[$val[0]]", "inputs": {"$val": [2, "a", "b"]}}
+{"expression": "\"$val[$val[0]] $val[0]::$val[1]\"", "inputs": {"$val": [2, "a", "b"]}}
+{"expression": "$val[9]", "inputs": {"$val": [1, 2]}}
+{"expression": "$val[0] += 5; \"@val\"", "inputs": {"$val": [1, 2]}}
+{"expression": "$_ *= 2 foreach @val; \"@val\"", "inputs": {"$val": [1, 2]}}
+{"expression": "\"$prt[0], $prt[1]\"", "inputs": {"$prt": ["40 deg", "30 deg"]}}
+{"expression": "sprintf('%.2X' . ' %.2X' x 2, @raw)", "inputs": {"@raw": [1, 2, 255]}}
+{"expression": "$count > 1 && $format eq 'undef'", "inputs": {"$count": 2, "$format": "undef"}}
+{"expression": "$$self{Make} eq 'Canon' ? 'C' : 'X'", "inputs": {"$$self{Make}": "Canon"}}
+{"expression": "$$self{Make} || 'unset'", "inputs": {"$val": 1}}
+{"expression": "$self->{A}{B} . $$self{A}->{C}", "inputs": {"$$self{A}{B}": 1, "$$self{A}{C}": 2}}
+{"expression": "$$self{X} = $val * 2; $$self{X} + 1", "inputs": {"$val": 4}}
+{"expression": "$$self{T}{$val} = 1; $$self{T}{$val} . defined($$self{T}{zz})", "inputs": {"$val": "k"}}
+{"expression": "\"<$$self{Make}>\"", "inputs": {"$$self{Make}": "Canon"}}
+{"expression": "$val ? 'y' : 'n'", "inputs": {"$val": true}}
+{"expression": "\"$val\" . ($val + 1)", "inputs": {"$val": false}}
+{"expression": "$val =~ /^caf\u00e9$/ ? uc($val) : 'no'", "inputs": {"$val": "caf\u00e9"}}
+
+# --- increment, blocks as operands
+my $n = 5; my $old = $n++; "$old$n"
+my $n = 5; my $new = ++$n; "$new$n"
+my $n = 5; $n--; --$n; $n
+my $n; my $old = $n++; "$old|$n"
+my $n = "1.5"; $n++; $n
+my @a = (1, 2); $a[0]++; $a[1]--; "@a"
+my $i = 0; my $s = ""; while ($i < 3) { $s .= $i++; } $s
+{ my $x = 5; $x * 2 }
+~"ab" eq "\x9e\x9d"
+do { 1 } . "x"
+2 ** 50
+2 ** 52
+2 ** 54
+10 ** 15
+10 ** 16
+3 ** 32
+255 ** 8
+(-3) ** 3
+(-2) ** 51
+sprintf("%g|%s|%d|%.1f", -0.0 * 1, -0.5 * 0, -0.4, -0.04)
+
+# --- bitwise operators choose by operand type
+my ($a, $b) = split / /, "12 10"; ($a + 0) & ($b + 0)
+my ($a, $b) = split / /, "12 10"; $a & $b
+my @a = split / /, "12 10"; $a[0] & 8
+my $x = "12"; $x &= 8; $x
+my $x = 12; $x |= 3; $x
+my $x = 12; $x + ($x ^ 5)
+
+# --- parentheses that change meaning
+my @a = (0) x 3; "@a"
+my @a = (1, 2) x 2; "@a"
+{"expression": "my @a = (0) x $val; scalar(@a)", "inputs": {"$val": 4}}
+my @a = ("ab" x 2, "c"); "@a"
+my @a = qw(a b) x 2; "@a"
+my $x = (1, 2) x 2; $x
+join ",", ("a") x 3
+join ",", ("a", "b") x 2, "c"
+2 * (3) x 2
+(3) x 2 . "z"
+(1, 2) x 2
+my $x; ($x) = $val =~ /(\w)(\w)/; $x
+my $x; ($x) = (7, 8, 9); $x
+my $n = (my ($x) = (7, 8, 9)); $n
+my ($x) = split /,/, $val; $x
+if ((my ($x) = $val =~ /(\d)/) > 0) { "digit $x" } else { "none" }
+- - "-4<x>"
+-"+5" . ""
+-"-5" . ""
+-"-5x" . ""
+9**9**9 % ($val ? 1 : 0)
+9**9**9 % 0
+
+# --- infinities
+unpack("H*", pack("C", 9**9**9))
+sprintf("%c", 9**9**9)
+sprintf("0x%.2x|%08x|%-6d|%+d", 9**9**9, 9**9**9, 9**9**9, 9**9**9)
+eval { die; 1 } || 'died'
+my $x = 1; eval { $x = 2; die }; $x
+
+# --- hashes
+my %r = ( a => 'Alpha ', b => 'Beta ', '0' => '' ); $r{$val} . $r{a}
+my %r = (1 => 'one', 2 => 'two', 0x10 => 'sixteen', 1.50 => 'x'); defined $r{$val} ? $r{$val} : 'none'
+my %r = (1 => 'one', 1 => 'again'); "$r{1}!"
+my %h = (list => [1, 2, $val], more => { deep => 'down' }); $h{list}[2] . $h{more}{deep} . $h{more}->{deep}
+my %r; defined $r{$val} ? 1 : 0
+my $r = { a => 1, 'b c' => $val, d => 'x' }; "$$r{a}-$r->{'b c'}-$$r{d}"
+my $a = [ split ' ', '3 4 5' ]; $$a[1] + $a->[2]
+my %map = (Yes => 1, No => 0); $map{No} . $map{Yes}
+my ($a, $b) = split ' ', $val; my %a = (1 => 'Left', 2 => 'Right'); ($a{$a} || "Unknown ($a)") . ', Shot'
+
+# --- C-style loops, sort, and templates made at run time
+my @s; for (my $i = 0; $i < 4; ++$i) { next if $i == 1; push @s, $i } join ',', @s
+my ($i, $t) = (0, ''); for ($i = 5; $i > 0; $i -= 2) { $t .= $i; last if $i == 3 } "$t-$i"
+my $n = 0; for (;;) { last if ++$n > 3 } $n
+join ',', sort split ' ', "b a 10 9 B $val"
+my @a = sort(3, 20, 100); "@a"
+my $f = $val ? 'n' : 'v'; unpack($f, "\1\2")
+my $f = 'nC' . 'C'; join ' ', unpack($f, "\1\2\3\4")
+my $f = 'v*'; unpack('H*', pack($f, 1, 2, $val))
+my %a = (1 => 'x'); my %b = (1 => 'y', 2 => 'z'); my $c = $val ? \%a : \%b; $$c{$val} || $c->{1}
+$val > 1 and require POSIX and $val = 'loaded'; $val
+my $e = '; ' . ({ 0 => 'Mechanical', 2 => 'Anti-shock' }->{$val} || "Unknown ($val)"); $e
+my $v = 5; undef $v unless ($val and $val > 1); defined $v ? "set $v" : 'gone'
+my $v; my $w = "a1b2$val"; ($v = $w) =~ s/\d/#/g; "$v $w"
+my $v; undef $v unless ($v = "x $val") =~ s/x (\d)/<$1>/; defined $v ? $v : 'none'
+(my $t = "b-$val") =~ tr/a-z/A-Z/; $t
+local $_; my $n = 0; foreach (1, 2, $val) { $n += $_ } $n
+my @a = ({ k => [4, $val] }, [7, 8]); "$a[0]{k}[1]-$a[1][0]-" . $a[0]->{k}[0]
+my @v = (1, { A => 'x', B => $val }); my $i = 5; $v[$i++] = $v[1]{$_} foreach qw(A B); "$v[5]$v[6]"
+my $r = [1, $val]; ($r !~ /^ *$/ ? 'list' : 'none') . ($r =~ /^ARRAY\(0x/ ? 1 : 0)
+my $r = { A => $val }; ($r =~ /^HASH/ ? 'hash' : 'other')
+
+# --- upper and lower case in strings
+"\u$val!"
+"\U$val\E $val"
+"\Uab$val\Ecd"
+"x\LABC$val"
+"\u\LABC dEF\E GHI"
+"\L\uABC dEF\E GHI"
+"\l\UABC$val"
+"\Uab\LCD\Eef"
+"\uab\ucd\lEF"
+"\\u$val \\Ux"
+my @x = ("ab", "cd"); "\u@x \U@x[0, 1]\E."
+my ($x, $y) = ("", "ab"); "\u$x$y"
+my $x = "one_two_three"; $x =~ s/_(\w)/\u$1/g; $x
+my $x = "ab cd"; $x =~ s/(\w+)/\U$1\E!$1/g; $x
+my ($x, $y) = ("", "ab"); "\u$x\E$y"
+"\u\Lab\Ecd"
+"\Uab\uCD\Eef"
+"\Lab\uCD\UEf\Egh"
+"\L\lAB \U\uab"
+"\Eab\E"
+foreach ("a,b") { my @p = split /,/; return "$p[1]$p[0]" }
+
+# --- groups in pack and unpack
+unpack("(H2)*", $val)
+unpack("(H2)3", $val)
+join("-", unpack("(H2)6", $val))
+scalar(unpack("(H2)2", $val))
+unpack("(a X)3", $val)
+unpack("(a a)2 a*", $val)
+unpack("(n X)*", $val)
+unpack("(C(n)2)2 a", "abcdefghijklmnop")
+unpack("(x2 a)2", "abcdef")
+unpack("(A2 x)*", $val)
+unpack("((H2)2)*", $val)
+unpack("(a)0 a", $val)
+unpack("()3 a", $val)
+unpack("(a2)[2]", $val)
+unpack("(x0)*a", $val)
+unpack("(N)*", $val)
+my $t = "(A" . 2 . ")*"; unpack($t, $val)
+pack("(A3)*", split(/ /, $val))
+pack("(A2)4", "a", $val)
+pack("(nC)*", 1, 2, 3)
+pack("(a)*")
+pack("(x a)*", "a", "b", $val)
+pack("(x)*", 1, 2, 3)
+pack("(aX)2 a", "p", "q", "r")
+pack("(C2)2 a*", 65, 66, 67, 68, $val)
+pack("()*", 1, 2)
+pack("(x2 X)3")
+pack("(H2)*", unpack("(H2)*", $val))
+
+# --- positions: m//g in scalar context, and pos
+my $n = 0; ++$n while $val =~ /\d/g; $n
+my @p; while ($val =~ /(\d+)/g) { push @p, $1, pos($val) } @p
+my @p; while ($val =~ /x*/g) { push @p, pos($val) } @p
+my @p; while ($val =~ /\d*?/g) { push @p, pos $val, $& } @p
+my @p; while ($val =~ /(?=(.))/g) { push @p, pos($val), $1 } @p
+my @p; while ($val =~ /^|$/mg) { push @p, pos $val } @p
+my $x = $val; $x =~ /\d/g; my $p = pos($x); $x =~ /\d/g; ($p, pos($x))
+my $x = $val; $x =~ /\d/g; $x =~ /zz/g; pos($x)
+my $x = $val; $x =~ /\d/g; $x =~ /zz/; pos($x)
+my $x = $val; $x =~ /\d/g; $x = $x; pos($x)
+my $x = $val; $x =~ /\d/g; $x .= ""; pos($x)
+my $x = $val; $x =~ /\d/g; $x =~ s/zz//; pos($x)
+my $x = $val; $x =~ /\d/g; $x =~ s/\d$/1/; pos($x)
+my $x = $val; $x =~ /\d/g; $x =~ tr/a-b//; pos($x)
+my $x = $val; $x =~ /\d/g; $x =~ tr/a-b/c/; pos($x)
+my $x = $val; $x =~ /\d/g; my $y = $x; (pos($y), pos($x))
+my $x = $val; $x =~ /\d/g; my @r = $x =~ /./g; (pos($x), @r)
+my $x = $val; $x =~ /x*/g; my @r = $x =~ /x*|\d/g; (scalar(@r), @r)
+my $x = $val; my @r = $x =~ /./g; (pos($x), scalar(@r))
+my $x = $val; pos($x) = 2; ($x =~ /./g ? $& : 'none', pos($x))
+my $x = $val; pos($x) = -1; ($x =~ /./g ? $& : 'none', pos($x))
+my $x = $val; (pos($x) = 99, pos($x))
+my $x = $val; pos($x) = -99; pos($x)
+my $x = $val; pos($x) = 1; pos($x) = undef; pos($x)
+my $x = $val; pos $x = 1; my @r = $x =~ /(.)/g; @r
+my $x = $val; pos($x) = 1; $x =~ /^./g; pos($x)
+my $x = $val; pos($x) = 1; $x =~ /(?<=.)./g ? $& : 'none'
+my $x = "aab"; $x =~ /a*/g; $x =~ /a*/g; (pos($x), $&)
+my $x = "aab"; $x =~ /b*/g; my $p = pos $x; $x =~ /a|b*/g; ($p, pos($x), $&)
+return 'none' unless $val =~ /\d+/g; substr($val, pos $val)
+my $s = ($val =~ /[02]/g) ? pos($val) - 1 : -1; $s
+$val =~ /2/g and not pos($val) % 2
+scalar($val =~ /\d/g)
+if ($val !~ /\d/g) { 'no' } else { pos($val) }
+foreach my $i (1 .. 3) { my $x = $val; $x =~ /\d/g; return (pos($x), $i) if $i == 3 }
+my @r; foreach (split / /, $val) { push @r, /./g ? pos : 'x' } @r
+my @r = map { /\d/g; pos } split(/,/, $val); @r
+$_ = $val; /\d/g; (pos, pos($_))
+my $n = 0; while ($val =~ /(.)/g) { last if ++$n > 2 } ($n, pos($val))
+
+# --- variables in patterns
+my $x = '\d+'; $val =~ /$x/ ? $& : 'none'
+my $x = '\d+'; $val =~ /^$x$/ ? 1 : 0
+my $x = '\d'; $val =~ /^${x}{2}/ ? $& : 'none'
+my $x = '\d'; $val =~ /^$x{1,2}/ ? $& : 'none'
+my $x = 'a|1'; $val =~ /($x)(.?)/; ($1, $2)
+my $x = '12'; $val =~ /[$x]/ ? $& : 'none'
+my $x = '12'; $val =~ /[^$x]/ ? $& : 'none'
+my $x = 'b$'; ("ab" =~ /$x/ ? 1 : 0, "abc" =~ /$x/ ? 1 : 0, "b\n" =~ /$x/ ? 1 : 0)
+my $x = 'a@b'; "xa\@by" =~ /$x/ ? 1 : 0
+my $x = 'a@b'; "xa\@by" =~ /[$x]+/ ? $& : 0
+my $x = '\s'; $val =~ /\d$x\d/ ? $& : 'none'
+my @x = ('a', 'b'); "xa by" =~ /@x/ ? 1 : 0
+my %h = (k => '\d'); $val =~ /$h{k}$h{'k'}/ ? $& : 'none'
+{"expression": "$val =~ /^$$self{Model}\\b/ ? $& : 'none'", "inputs": {"$val": "EOS R5 x", "$$self{Model}": "EOS R\\d"}}
+$val =~ /(\d)/; my $c = $1; $val =~ /$c(.?)$/ ? $1 : 'none'
+"abab" =~ /(a)/; "xaay" =~ /$1$1/ ? $& : 'none'
+my @r; foreach my $x ('NS', 'EW') { push @r, $1 if "12N 34W" =~ /(\d+[$x])/ } @r
+my $x = 'a'; "A" =~ /$x/i ? 1 : 0
+my $x = 'a b'; "ab" =~ /$x/x ? 1 : 0
+my $x = '\d'; my @r = $val =~ /$x/g; @r
+my $x = '\d'; my @r = $val =~ /($x)($x)?/; @r
+my $x = '\d'; my @r; while ($val =~ /$x/g) { push @r, pos $val } @r
+my $x = '\d'; $val =~ s/$x/<$&>/g; $val
+my $x = '\d'; $val =~ s/$x//; $val
+my $x = '1'; (my $y = $val) =~ s/^$x+/<>/; $y
+grep(/^$val$/, 0, 1, 'abc', '1 2 3')
+my $x = '\\'; $val =~ /[$x\d]/ ? $& : 'none'
+$val =~ /a\$x/ ? 1 : 0
+"a\$" =~ /a[\$]$/ ? 1 : 0
+
+# --- the last index of an array, and braces around a reference
+my @a = (1, 2, 3); $#a = 1; @a
+my @a = (1, 2); $#a = 3; (scalar(@a), join('|', map { defined $_ ? $_ : 'u' } @a))
+my @a = (1, 2); $#a = -1; scalar(@a)
+my @a = (1, 2); $#a = -5; scalar(@a)
+my @a = (1, 2, 3); $#a--; @a
+my @a = (1, 2, 3); $#a -= 2; (@a, $#a)
+my @a = (1, 2); my $r = ($#a = 4); $r
+my @a = (1, 2, 3); $#a = $val if $val =~ /^\d$/; scalar(@a)
+my @a = split / /, $val; my $r = \@a; join '-', @{$r;}
+my $r = \$val; ${$r;}
+
+# --- hashes that change
+my %h; $h{a} = 1; $h{$val} = [1, 2]; ++$h{n}; $h{s} .= "x$val"; $h{a2}{b} = 2; \%h
+my %h = (a => 1, b => 2); my $x = delete $h{a}; my $y = delete $h{zz}; ($x, defined $y ? 1 : 0, \%h)
+my %h = (a => undef); (exists $h{a} ? 1 : 0, defined $h{a} ? 1 : 0, exists $h{b} ? 1 : 0, exists $h{$val} ? 1 : 0)
+my %h = (a => 1); %h = (); $h{b} = $val; \%h
+my %h = (a => 1, b => 2); undef %h; (scalar(%h), \%h)
+my %h = (a => 1); undef $h{a}; undef $h{b}; \%h
+my @a = (1, 2); my $r = \@a; undef @a; push @$r, $val; \@a
+my %h = (b => 2, a => 1, c => $val); join ',', sort keys %h
+my %h = (b => 2, a => 1); join ',', sort { $a <=> $b } values %h
+my %h = (b => 2, a => 1); (scalar(%h), scalar(keys %h), scalar(values %h), %h ? 'some' : 'none', !%h ? 1 : 0)
+my %h; (scalar(%h), %h ? 'some' : 'none', scalar(keys %h), join('', %h))
+my %h; my @a = %h; scalar(@a)
+my (%a, %b, $c); $a{x} = 1; $b{x} = 2; $c = $val; (\%a, \%b, $c)
+my (%a, %b) = (a => 1, b => 2); (\%a, \%b)
+my ($x, %h) = (1, 'a', 2, 'b'); ($x, \%h)
+my $r = { a => 1, b => [2] }; my %copy = %$r; $copy{a} = 5; $copy{b}[0] = $val; ($r, \%copy)
+my %h = (a => 1); my $x = { %h, X => $val }->{X}; $x
+my %h = (a => 1); my $r = { %h, X => $val }; $$r{a} = 2; (\%h, $r)
+my %h = (a => 1, b => 2); my %inv = reverse %h; \%inv
+my %h; if (%h) { 'full' } else { 'empty' }
+my %h = (a => 1); my $n = 0; while (my ($k, $v) = each %h) { $n += $v; } $n
+my %h = (a => 1, b => 2, c => 3); my @r; while (my ($k, $v) = each %h) { push @r, "$k$v" } join ',', sort @r
+my %h = (0 => 1); my @r; while (my $k = each %h) { push @r, $k } @r
+my %h = (0 => 'x'); my ($k, $n); while (defined($k = each %h)) { ++$n } $n
+my %h = (a => 1, b => 2, c => 3); while (my ($k, $v) = each %h) { delete $h{$k} } scalar(%h)
+my %h = (a => 1); my $k = each %h; my $n = keys %h; my $again = each %h; "$k$n$again"
+my %h = (a => 1); my $k = each %h; my $none = each %h; my $again = each %h; ($k, $none, $again)
+my %h = (a => 1); my ($k, $v) = %h; ($k, $v)
+my %h; $h{1.0} = 1; $h{"1.0"} = 2; $h{01} = 3; $h{1e3} = 4; $h{-1} = 5; $h{undef} = 6; $h{+undef} = 7; \%h
+my %h = (1 => 'a'); ($h{"1"}, $h{1.0}, $h{"01"})
+my %h; $h{$val . ''} = 2; $h{$val == 1} = 3; \%h
+my %h; $h{'a b'} = 1; $h{'a' . 'b'} = 2; $h{"x $val"} = 3; \%h
+my %h = map { $_ => 1 } split //, $val; join '', sort keys %h
+my %n; ++$n{$_} foreach split //, $val; join ',', map { "$_=$n{$_}" } sort keys %n
+my %h = (a => 3, b => 1, c => 2); join ',', sort { $h{$a} <=> $h{$b} } keys %h
+my %h; $h{x} ||= $val; $h{y} //= 5; $h{x} &&= 6; $h{y} ||= 7; \%h
+my %h; my $x = ($h{b} = 5); ($x, $h{b}++, ++$h{b}, $h{c}++, $h{d}--, \%h)
+my $n; my $old = $n--; ($old, $n)
+my %h = (a => 'aab'); $h{a} =~ s/a/$val/; $h{a} =~ tr/b/c/; \%h
+my %h = (a => 'x1y2'); my @n = $h{a} =~ /\d/g; ($h{a} =~ /(\d)/ ? $1 : '', @n)
+my %h; my $x = $h{$val} = $h{y} = 3; ($x, \%h)
+my %h = (a => 1); my @x = (%h, 2); scalar(@x)
+my %h; (%h = (a => 1, a => 2))
+my %h; scalar(%h = (a => 1, a => 2))
+my %h; (%h = (a => 1, 'b'))
+my @x = (my %h = (a => 1, a => 2)); @x
+my %h = (a => 1, a => 2)
+my %h = (a => 1); $h{a} == 1 and delete $h{a}; \%h
+my %h = (list => [1, 2]); "$h{list}[1] $h{list}->[0] @{$h{list}} $h{'list'}[$h{list}[0]]"
+
+# --- keys that change while a target is found
+my $i = 0; my @a = (1, 2, 3); $a[$i++] += 5; ($i, @a)
+my $i = 0; my %h; $h{$i} .= $i++; $h{$i} .= ++$i; \%h
+my $i = 0; my %h; $h{$i} = $i++; \%h
+my $i = 0; my %h; $h{$i++} ||= 5; $h{$i++}++; ($i, \%h)
+my $i = 0; my @a = ('aa', 'aa'); $a[$i++] =~ s/a/b/; ($i, @a)
+my $i = 0; my @a = ('aa', 'aa'); $a[$i++] =~ tr/a/b/; ($i, @a)
+my $i = 0; my %h; ($i, $h{$i}) = (1, 2); ($i, \%h)
+my $i = 0; my @a; ($i, $a[$i]) = (1, 2); ($i, \@a)
+my %h = (a => 1, b => 2); ($h{a}, $h{b}) = ($h{b}, $h{a}); \%h
+
+# --- slices
+my %h = (X => 1, Y => $val, Z => 3); my @r = @h{'X', 'Y'}; @r
+my %h = (X => 1, Y => $val); my $r = \%h; (@$r{'Y', 'X'}, @{$r}{'X'}, @{$r}{qw(Y none)})
+my %h; @h{'X', 'Y'} = (1, $val); \%h
+my $r; @$r{'X', 'Y'} = (1, $val, 3); $r
+my $r = {}; @{$$r{Area}}{'X', 'Y'} = (1, $val); $r
+my %h; my @k = qw(p q r); @h{@k} = (1) x @k; \%h
+my %h; my @x = (@h{'a', 'b'} = (1)); (\@x, \%h)
+my %h; my $x = (@h{'a', 'b'} = (1, 2, 3)); ($x, \%h)
+my %h = (a => 1, b => 2, c => 3); my @x = delete @h{'a', 'c'}; (\@x, \%h)
+my %h = (a => 1, b => 2); @h{'a', 'b'} = @h{'b', 'a'}; \%h
+my %h; @h{'a', 'a'} = (1, 2); \%h
+my %h = (a => 1, b => 2); my $x = @h{'a', 'b'}; $x
+my %h = (a => 1, b => 2); my ($p, $q) = @h{'b', 'a'}; "$p$q"
+my %h = (a => 1, b => 2); my $k = 'a'; "@h{'a', 'b'} @h{$k}"
+my %h = (a => 1); my ($x, @y); ($x, @h{'a', 'b'}) = (7, 8, 9); ($x, \%h)
+my @a = (1, 2, 3); @a[0, 2] = (7, 8, 9); my $r = \@a; @$r[1, 3] = (5, 6); (\@a, @$r[0, 1], @{$r}[-1])
+my @a = (1, 2, 3); my @b = (@a[0, 1] = (5)); (\@b, \@a)
+my $r = [1, 2, 3]; "@$r[0, 1] @{$r}[1, 2]"
+my $x; my @y = @$x{'a', 'b'}; (\@y, $x)
+my $x; my @y = @$x[0, 1]; (\@y, $x)
+
+# --- autovivification
+my %h; my $x = $h{a}{b}; \%h
+my $x; my $y = $x->{a}; $x
+my $x; my $y = $$x[3]; $x
+my @a; my $y = $a[2]{x}; \@a
+my $x; my $y = exists $$x{a}; $x
+my $x; my $y = exists $$x{a}{b}; $x
+my $x; delete $$x{a}{b}; $x
+my $x; my @y = @$x; (scalar(@y), defined $x ? 1 : 0)
+my $x; my @y = %$x; (scalar(@y), defined $x ? 1 : 0)
+my $x; (%$x ? 1 : 0, @$x ? 1 : 0, !@$x, @$x == 0, defined $x ? 1 : 0)
+my $x; my $y = @$x; my $z = %$x; ($y, $z)
+my $x; my @y = keys %$x; (\@y, $x)
+my $x; my @y = values %$x; (\@y, $x)
+my $x; foreach (@$x) { } $x
+my $x; my @y = map { 1 } @$x; (\@y, $x)
+my $x; my $y = join ',', @$x; (defined $x ? 1 : 0, $y)
+my $x; my $y = $#$x; ($y, $x)
+my $x; my $y = $#{$$x{a}}; ($y, $x)
+my %h; foreach ($h{a}, $h{b}) { } \%h
+my %h; my @y = map { 1 } $h{a}; \%h
+my %h; my @y = sort $h{a}, $h{b}; \%h
+my %h; my @x = ($h{a}, $h{b}{c}); \%h
+my %h; my $x = $h{a} && $h{a}{b}; \%h
+my @a = (undef); my @y = grep { $$_{x} } @a; \@a
+my @a = (undef, undef); foreach my $x (@a) { $$x{k} = $val } \@a
+my @a = (undef, undef); my @b = map { $$_{k} = $val } @a; (\@a, \@b)
+my $d; $$d{list}[2]{x}[1] = $val; $d
+my $d = {}; $d->{a}->[1]->{b} = 1; $d->{a}[0] = $val; $d
+my @a; $a[1][2] = $val; \@a
+my %h; push @{$h{a}{b}}, 1, $val; \%h
+my %h; push @{$h{$_ % 2}}, $_ foreach 1..5; \%h
+my %h; push @{ $h{a} ||= [] }, 1; push @{ $h{a} }, 2; \%h
+my %h; unshift @{$h{a}}, 1, 2; unshift @{$h{a}}, $val; my $n = push @{$h{a}}, 3; ($n, \%h)
+my $x; my $s = shift @$x; my $p = pop @{$$x[0]}; $x
+my $x; my @s = splice(@$x, 0, 1); $x
+my %h; @{$h{x}} = (1, $val); %{$h{y}} = (a => 1); \%h
+my %h; ${$h{x}} = $val; \%h
+my %h; $#{$h{x}} = 1; \%h
+my @a = (1, 2, [3]); $a[-1][0] = $val; $a[-1]->[-1] .= 'x'; \@a
+my $r = [1]; $$r[-3] = 1; $r
+my $r = [1]; my $x = $$r[-3]{a}; $r
+my $x = { a => { b => 1 } }; ref $x eq 'HASH' && exists $$x{c}{d}; $x
+
+# --- references that share with a variable
+my %a = (x => 1); my %b = %a; my $r = \%a; $a{x} = $val; ($b{x}, $$r{x})
+my @a = (1, 2); my $r = \@a; push @a, $val; $$r[0] = 9; (\@a, scalar(@$r), $#$r, $#{$r})
+my @a = (1, 2); my $r = \@a; @a = (3); push @a, 4; ($r, "@$r")
+my @a = (1, 2); my $r = \@a; @$r = (5, $val); unshift @$r, 0; @a
+my @a = (1, 2, 3, 4); my $r = \@a; my $s = shift @$r; my $p = pop @{$r}; my @x = splice(@$r, 1, 1); ($s, $p, \@x, \@a)
+my @a = (1, 2, 3); my $r = \@a; $#$r = 0; $#{$r}++; \@a
+my %h = (a => 1); my $r = \%h; %$r = (b => $val); $$r{c} = 1; delete $r->{b}; \%h
+my @a = ([1], [2]); my @b = @a; $b[0][0] = $val; push @b, 3; (\@a, \@b)
+my @a = (1, 2); my $r = [@a]; push @a, 3; $$r[0] = $val; (\@a, $r)
+my @a = (1); my @b = (2); my $r = $val ? \@a : \@b; push @$r, 5; (\@a, \@b)
+my %h; $h{me} = \%h; $h{me}{me}{x} = $val; (exists $h{x} ? 1 : 0, scalar(keys %h), $h{me}{me}{me}{x})
+my @a = (1); push @a, \@a; $a[1][1][0] = $val; ($a[0], scalar(@a))
+my %a; my %b = (up => \%a); $a{down} = \%b; $a{down}{up}{n} = $val; ($a{n}, $b{up}{n})
+my @r; foreach my $i (1..3) { my %h; $h{i} = $i if $i != 2; push @r, \%h } \@r
+my @r; my %h; foreach my $i (1..3) { $h{$i} = 1; push @r, \%h } \@r
+my @r; foreach my $i (1..3) { my @h; push @h, $i; push @r, \@h; push @h, $val } \@r
+my @r; for (my $i = 0; $i < 3; ++$i) { my %h = (i => $i); push @r, \%h; $h{n} = $val } \@r
+my @r; my $n = 0; while ($n < 3) { my (%h, @a); $h{n} = ++$n; push @a, \%h; push @r, \@a } \@r
+my (@r, %h); foreach my $i (1, 2) { %h = (i => $i); push @r, { %h }, \%h } \@r
+my $d = { list => [1, 2] }; my $l = $$d{list}; push @$l, $val; $$l[0] = 'x'; $d
+my $d = {}; my $l = $$d{list} = []; push @$l, $val; $d
+my @q = ([1, [2, 3]], 4); my @out; while (@q) { my $x = shift @q; if (ref $x) { unshift @q, @$x } else { push @out, $x } } "@out"
+my @l = ({ n => 1 }, { n => 2 }); $$_{n} *= 10 foreach grep { $$_{n} > 1 } @l; \@l
+my @l = ({ n => 1 }, { n => 2 }); foreach my $x (@l) { next if $$x{n} == 1; $$x{m} = $val; last } \@l
+my @l = ({ n => 1 }, [2]); foreach my $x (@l) { push @$x, $val if ref $x eq 'ARRAY'; $$x{n}++ if ref $x eq 'HASH' } \@l
+my @r; foreach my $x (map { { n => $_ } } 1..2) { $$x{m} = $val; push @r, $x } \@r
+my (@a, @b); foreach my $r (\@a, \@b) { push @$r, $val } (\@a, \@b)
+my $r = { a => [1, 2] }; my ($p, $q) = @{$$r{a}}; ($p, $q, scalar(@{$$r{a}}), $#{$$r{a}})
+my @a = (1, 2); my ($r, $s) = (\@a, \@a); push @$r, 3; scalar(@$s)
+my $r = \my @a; push @$r, $val; \@a
+my $r = \my %h; $$r{x} = $val; \%h
+my @a = (3, 4); my $r = \@{\@a}; push @$r, $val; \@a
+my %h = (a => 1); my $r = \%{\%h}; $$r{b} = $val; \%h
+
+# --- references to scalars
+my $x = 1; my $r = \$x; $x = $val; my $y = $$r; $$r = 3; ($y, $x)
+my $x = "aab$val"; my $r = \$x; $$r =~ s/a/x/; $$r .= "z"; $$r =~ tr/x/y/; ($x, $$r)
+my $x = 1; my $r = \$x; ++$$r; $$r += 5; $x *= 2; ($x, $$r)
+my @r; for my $i (1..3) { my $x = $i; push @r, \$x; $x *= 2 } \@r
+my @r; my $x; for my $i (1..3) { $x = $i; push @r, \$x } \@r
+my @a = (1, 2, 3); my @r; while (my $x = shift @a) { push @r, \$x } \@r
+my $r; $$r = $val; ($r, $$r)
+my ($x, $y) = (1, 2); my @r = \($x, $y); $x = 5; ${$r[1]} = $val; ($x, $y, ${$r[0]})
+my $x = 1; my $r = \$x; my $s = \$$r; $$s = $val; ($x, $$r)
+my $x = 1; my $r = \$x; $x = [1, $val]; (ref $r, $$r)
+$val .= 'a'; my $r = \$val; $val .= 'b'; $$r
+my $r = \$val; $$r .= 'c'; $val
+my $x = [$val]; my $r = \$x; (ref $r, ref $$r, ${$$r}[0])
+my %h = (a => $val); my $r = \$h{a}; ($$r, ref $r)
+my %h; my $r = \$h{a}; (exists $h{a} ? 1 : 0, defined $$r ? 1 : 0)
+my @a = (5, 6); my $r = \$a[1]; $$r
+
+# --- foreach: items that stand for elements
+my @a = (1, 2); my $n = 0; foreach (@a) { push @a, $_ + 2 if $n++ < 3 } @a
+my @a = (1..6); my @r; foreach (@a) { push @r, $_; shift @a if $_ == 2 } @r
+my @a = (1..3); my @r; foreach my $x (@a) { $a[1] = 9; push @r, $x } (\@r, \@a)
+my @a = (1..3); my @r; foreach my $x (@a) { $x *= 2; push @r, @a } "@r"
+my @a = (1..3); my $i = 0; foreach my $x (@a) { $a[$i++] = 7; $x++ } \@a
+my $r = [1, 2]; $_++ foreach @$r; foreach my $x (@{$r}) { $x *= 2 } $r
+my %h = (l => [1, 2]); s/^/$val/ foreach @{$h{l}}; \%h
+my @a = ('a1', 'a2'); my @b = map { s/a//; $_ } @a; (\@a, \@b)
+my @a = (1, 2, 3); my @b = grep { $_++ > 1 } @a; (\@a, \@b)
+my $r = [1..4]; $_ = 0 foreach @$r[1, -1]; $r
+my $c = "a(b)c d"; for ($c) { s/\(.*?\)//; s/ //g } $c
+my $s = "ab$val"; for (my $t = $s) { s/a/x/; $s .= $_ } $s
+my $c = lc("X y-$val"); for ($c) { s/[\s-]//g; } $c
+my ($x, $n) = (1, 0); for ($x) { $_ = 5; $n = $x; last if $n; $_ = 6 } ($x, $n)
+my $x = 1; for my $y ($x) { $y = $val } $x
+my @a = ([1, 2], [3, 4]); foreach my $r (@a) { foreach my $x (@$r) { $x .= $val } } \@a
+foreach my $k (sort keys %{{ a => 1, b => 2, c => 3 }}) { return $k if $k ne 'a' }
+my @r; foreach my $k (sort keys %{{ a => 1, b => 2, c => 3 }}) { last if $k eq 'c'; push @r, $k } @r
+
+# --- sort with a block
+join ',', sort { $a <=> $b } (10, 9, 100, 1, -5, 2.5)
+join ',', sort { $b <=> $a } split(/ /, "3 20 100")
+my @a = (3, 10, 2); @a = sort { $a <=> $b } @a; @a
+join ',', sort { lc $a cmp lc $b } qw(b A a B)
+join ',', sort { lc $b cmp lc $a } qw(b A a B)
+reverse sort { $a cmp $b } qw(b c a)
+join ',', sort { length $a <=> length $b or $a cmp $b } qw(ccc a bb aa b)
+my @a = ([2, 'b'], [1, 'z'], [2, 'a']); map { "@$_" } sort { $$a[0] <=> $$b[0] or $$a[1] cmp $$b[1] } @a
+my @l = ({ x => 'b' }, { x => 'a' }); map { $$_{x} } sort { $$a{x} cmp $$b{x} } @l
+my %x = (p => 2, q => 1); my $x = \%x; join ',', sort { $$x{$a} <=> $$x{$b} } keys %$x
+join ',', sort { my $c = $a % 3 <=> $b % 3; $c || $a <=> $b } 1..7
+join ',', sort({ $b <=> $a } 1, 2, 3)
+my @e; my @s = sort { $a <=> $b } @e; scalar(@s)
+join ',', map { $_ * 2 } sort { $a <=> $b } grep { $_ > 1 } (3, 1, 2)
+
+# --- lists that change while they are made
+my @a = (1, 2, 3); my @b = (@a, shift @a); "@b"
+my %h = (a => 1); my @b = (%h, delete $h{a}); "@b"
+
+# --- errors
+my $r = [1]; my $x = $$r{a}; 1
+my $r = { a => 1 }; my $x = $$r[0]; 1
+my $x = 5; my $r = \$x; my $y = $$r{a}; 1
+my $r = { a => 1 }; push @$r, 1; 1
+my $r = [1]; my @k = keys %$r; 1
+eval { my $r = [1]; $$r{a} = 1; 1 } || 'failed'
+my @a = (1, 2); eval { foreach my $x (@a) { my $r = [1]; $$r{a} = 1 } }; $_++ foreach @a; @a
+my (@a, $x, @b) = (1, 2); (scalar(@a), defined $x ? 1 : 0, scalar(@b))
+my ($a, $b) = (1, 2, 3)
+my @x = (my ($a, $b, $c) = (1, 2)); (scalar(@x), @x)
+my %h; $h{a} =~ s/x/y/; \%h
+my %h; $h{a} =~ tr/x/y/; \%h
+my %h; $h{a} =~ tr/x//; \%h
+my %h; my $x = $h{a} =~ s/x/y/r; \%h
+my %h; $h{a} =~ /x/; \%h
+my %h; $h{a} //= exists $h{a} ? 1 : 0; \%h
+my %h; $h{a} .= exists $h{a} ? 1 : 0; \%h
+my %h; $h{a} &&= 5; \%h
+my @a; $a[1] &&= 5; scalar(@a)
+my @a; $a[1] =~ s/x/y/; scalar(@a)
+my @a = (1); foreach (@a[0, 3]) { } scalar(@a)
+my @a = (1); my @b = map { 1 } @a[0, 3]; scalar(@a)
+my %h; foreach (@h{'a', 'b'}) { } \%h
+my %h; my @b = map { 1 } @h{'a', 'b'}; \%h
+my @a = (1); foreach ($a[2]) { } scalar(@a)
+my @a = (1); my @b = map { 1 } $a[2]; scalar(@a)
+my @a = (1); foreach (@a[0, -3]) { } 1
+my %h; my $r = \$h{a}{b}; \%h
+my @a; my $r = \$a[2]; scalar(@a)
+my %h = (a => { b => 1 }); $h{a}{$_} //= exists $h{a}{c} ? 1 : 0 foreach 'b', 'c'; \%h
+my %h = (a => 1); $h{a}{$val . 'x'} = 1 if ref $h{a}; $h{b}{k} ||= delete $h{a}; \%h
+my $r = { a => 1 }; undef %$r; my $s = [1, 2]; undef @$s; my %h = (a => { b => 1 }); undef %{$h{a}}; ($r, $s, \%h)
+my %h = (a => [1], b => [2]); ($h{a}, @{$h{a}}) = ($val, 5, 6); \%h
+my $r = { a => 1 }; my $old = $r; ($r, $$r{b}) = ({ c => 1 }, $val); ($r, $old)
+my @a; ($a[-1], $a[0]) = (1, 2); 1
+my @a = (1..4); foreach my $x (@a) { pop @a if $x == 2; $x *= 2 } @a
+
+# --- braces that begin a hash
+my %h = (a => 1); my @r = map { { %h } } 1; \@r
+my %h = (a => 1); my @r = map { { %h, b => $_ } } 1, 2; \@r
+my $k = "k$val"; my @r = map { { $k, 1 } } 1; \@r
+my $k = "k$val"; my @r = ({ $k => 1 }, { lc('A') => 2 }, [{ $k, 3 }]); \@r
+my %h = (a => 1); my @r = do { { %h } }; \@r
+my @r = do { { 'a', 1 } }; \@r
+{ 'a', 1 }
+my $k = 'a'; my $r = $val ? { $k => 1 } : { 'b' . $k => 2 }; $r
+return { map { $_ => 1 } split //, $val }
+
+# --- what configuration files do with lists of hashes
+{"expression": "my ($rgn, @new); foreach $rgn (@{$val[0]{List}}) { my $name = $$rgn{Label}; next unless $$rgn{Box} or defined $name; my %new = (Type => 'Face'); if (defined $name) { next if $name eq 'none'; $new{Name} = $name; } if ($$rgn{Box}) { my @r = split /\\s*,\\s*/, $$rgn{Box}; $new{Area} = { X => $r[0] + $r[2]/2, W => $r[2] } if @r == 4; } push @new, \\%new; } return { Size => { W => $val[1], Unit => 'pixel' }, List => \\@new };", "inputs": {"$val": [{"List": [{"Label": "A", "Box": "1, 2, 3, 4"}, {"Label": "none"}, {}, {"Box": "1,2"}, {"Label": "B"}]}, 4000]}}
+{"expression": "my ($rgn, @new); my $list = ref $val[0] eq 'ARRAY' ? $val[0] : [ $val[0] ]; foreach $rgn (@$list) { my %new; if ($$rgn{Edge} and $$rgn{Edge}{Shape} eq 'box') { my @r = @{$$rgn{Edge}}{'X','Y','W','H'}; if ($$rgn{Edge}{Unit} eq 'pixel') { $r[0] /= $val[1],  $r[2] /= $val[1]; $r[1] /= $val[2];  $r[3] /= $val[2]; } $new{Box} = join(', ', @r); } else { next unless defined $$rgn{Name}; } $new{Name} = $$rgn{Name} if defined $$rgn{Name}; push @new, \\%new; } return { List => \\@new };", "inputs": {"$val": [[{"Edge": {"Shape": "box", "Unit": "pixel", "X": 1, "Y": 2, "W": 3, "H": 4}, "Name": "N"}, {"Edge": {"Shape": "circle"}}, {"Name": "M"}], 4, 8]}}
+{"expression": "my ($rgn, @new); foreach $rgn (@{$val[0]{List}}) { my @r = split /,/, $$rgn{Box}; my $t = $r[0]; $r[0] = 1-$r[1]-$r[3]; $r[1] = $t; ($r[2], $r[3]) = ($r[3],$r[2]); push @new, { Name => $$rgn{Name}, Box => join(', ', @r), }; } return { List => \\@new, From => $val[0]{Size}{W} };", "inputs": {"$val": [{"List": [{"Name": "A", "Box": "0.1,0.2,0.3,0.4"}], "Size": {"W": 5}}]}}
+{"expression": "foreach my $r (@{$val[0]{Missing}}) { return 'some' } 'none'", "inputs": {"$val": [{"a": 1}, 2]}}
+{"expression": "my %t = (x => [1, 2]); my @r = map { { %$_, n => 1 } } @val; push @{$t{x}}, @r; \\%t", "inputs": {"$val": [{"a": 1}, {"b": [2]}]}}
+# the value of a loop that is the last statement
+foreach (1, 2) { $_ }
+foreach (()) { 1 }
+foreach (1, 2) { last }
+foreach (1, 2, 3) { last if $_ == $val }
+foreach (1, 2, 3) { next if $_ == $val; 7 }
+my @a = (1); $_++ foreach @a;
+{ foreach (1) { 5 } }
+if ($val) { foreach (1) { 5 } }
+if ($val) { my $q = 3; foreach (keys %{{a=>1}}) { next } } else { 7 }
+my $r = do { foreach (1) { 5 } }; defined $r ? "<$r>" : "undef"
+my @r = do { foreach (1) { 5 } }; scalar @r
+foreach (1, 2) { foreach (3, 4) { last } }
+foreach (1, 2) { foreach (3, 4) { 1 } last }
+foreach (1, 2) { my @x = map { my $y = $_; foreach (1) { last } $y } 1, 2 }
+my $x = 3; while ($x) { $x-- }
+my $x = 0; while ($x < 3) { $x++ }
+my $x = 3; while (!$x) { $x-- }
+my $x = 0; while (!$x) { $x++ }
+my $x = 0; while (not $x) { $x = 'abc' }
+my @a = (2, 1); while (my $y = shift @a) { $y }
+my @a = (2, 0, 1); while (my $y = shift @a) { $y }
+my $x = 3; while ($x) { $x--; last if $x == 1 }
+my $x = 0; while (1) { last if $x++ > 2 }
+my $x = 0; until ($x > 3) { $x++ }
+my $x = 3; until (!$x) { $x-- }
+my $x = 0; until ($x) { $x = 'abc' }
+my $x = 0; for ($x = 0; $x < 3; ++$x) { 5 }
+my $x; for ($x = 3; $x; --$x) { 5 }
+my $x = 3; $x-- while $x;
+my $x = 0; $x++ until $x > 2;

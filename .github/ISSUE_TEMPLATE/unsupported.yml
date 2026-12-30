@@ -1,0 +1,17 @@
+name: Unsupported Perl
+description: An expression you need is refused.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: expression
+    attributes:
+      label: Expression
+      render: perl
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: The error, and where the expression comes from
+    validations:
+      required: true
